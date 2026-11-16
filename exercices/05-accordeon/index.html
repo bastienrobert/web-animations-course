@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>05 · Accordéon animé</title>
+    <link rel="stylesheet" href="/assets/course.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="bar-pill" href="/">Animations web</a>
+      <span>/ Motion UX / <strong>Exercice 05</strong></span>
+      <span class="bar-end">
+        <span class="bar-page">05 / 11</span>
+      </span>
+    </header>
+
+    <main class="stage">
+      <h1 class="title">Questions fréquentes</h1>
+
+      <div class="faq">
+        <div class="faq-item is-open">
+          <h2 class="faq-heading">
+            <button
+              class="faq-trigger"
+              id="faq-1-button"
+              type="button"
+              aria-expanded="true"
+              aria-controls="faq-1">
+              <span class="faq-question"
+                >Quels sont les délais de livraison ?</span
+              >
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div
+            class="faq-panel"
+            id="faq-1"
+            role="region"
+            aria-labelledby="faq-1-button">
+            <div class="faq-panel-inner">
+              <p>
+                Les objets en stock partent sous 48 heures et arrivent en trois
+                à cinq jours ouvrés.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h2 class="faq-heading">
+            <button
+              class="faq-trigger"
+              id="faq-2-button"
+              type="button"
+              aria-expanded="false"
+              aria-controls="faq-2">
+              <span class="faq-question">Chaque pièce est-elle unique ?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div
+            class="faq-panel"
+            id="faq-2"
+            role="region"
+            aria-labelledby="faq-2-button">
+            <div class="faq-panel-inner">
+              <p>
+                Oui. Chaque objet est tourné et émaillé à la main : ses
+                dimensions et sa couleur varient légèrement d’une pièce à
+                l’autre.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h2 class="faq-heading">
+            <button
+              class="faq-trigger"
+              id="faq-3-button"
+              type="button"
+              aria-expanded="false"
+              aria-controls="faq-3">
+              <span class="faq-question">Comment entretenir le grès ?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div
+            class="faq-panel"
+            id="faq-3"
+            role="region"
+            aria-labelledby="faq-3-button">
+            <div class="faq-panel-inner">
+              <p>
+                Un lavage à la main, à l’eau tiède, suffit. Évitez les chocs
+                thermiques, comme le passage direct du réfrigérateur au four.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h2 class="faq-heading">
+            <button
+              class="faq-trigger"
+              id="faq-4-button"
+              type="button"
+              aria-expanded="false"
+              aria-controls="faq-4">
+              <span class="faq-question">Puis-je retourner un objet ?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div
+            class="faq-panel"
+            id="faq-4"
+            role="region"
+            aria-labelledby="faq-4-button">
+            <div class="faq-panel-inner">
+              <p>
+                Vous avez 30 jours pour changer d’avis. Les frais de retour sont
+                offerts si la pièce est arrivée abîmée.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

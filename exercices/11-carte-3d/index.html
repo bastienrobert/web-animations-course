@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>11 · Carte en CSS 3D</title>
+    <link rel="stylesheet" href="/assets/course.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="bar-pill" href="/">Animations web</a>
+      <span>/ JavaScript et 3D / <strong>Exercice 11</strong></span>
+      <span class="bar-end">
+        <span class="bar-page">11 / 11</span>
+      </span>
+    </header>
+
+    <main class="stage">
+      <!-- .scene : le parent qui reçoit la perspective et les événements du pointeur -->
+      <div class="scene">
+        <article class="pass">
+          <div class="pass-bg" aria-hidden="true"></div>
+          <img
+            class="pass-visual"
+            src="/assets/tore.webp"
+            alt=""
+            width="1000"
+            height="1000" />
+          <div class="pass-content">
+            <h1 class="pass-title">Motion Days</h1>
+            <p class="pass-text">Pass journée · Paris</p>
+          </div>
+          <p class="pass-badge" aria-hidden="true">Nº 0429</p>
+          <div class="pass-shine" aria-hidden="true"></div>
+        </article>
+      </div>
+
+      <a class="button" href="#">Télécharger le pass</a>
+      <output class="pointer-readout">x 0.00 · y 0.00</output>
+    </main>
+  </body>
+</html>

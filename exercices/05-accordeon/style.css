@@ -1,0 +1,103 @@
+/* Couleurs, typographie et courbes de la présentation */
+:root {
+  --black: #000;
+  --band: #090909;
+  --border: #292929;
+  --dim: #333;
+  --gray: #989898;
+  --white: #fefffe;
+  --accent: #fd9546;
+  --radius: 16px;
+  --font: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* Composition */
+.stage {
+  flex: 1;
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: clamp(48px, 10vw, 112px) 16px 96px;
+}
+
+.title {
+  margin-bottom: 32px;
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 600;
+}
+
+.faq {
+  display: grid;
+  gap: 12px;
+}
+
+/* Chaque question est un cadre, comme les lignes des tableaux de la présentation */
+.faq-item {
+  border: 2px solid var(--border);
+  border-radius: 12px;
+}
+
+.faq-heading {
+  font: inherit;
+}
+
+.faq-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  padding: 16px 20px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Indicateur : un « + » dessiné avec deux barres */
+.faq-icon {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.faq-icon::before,
+.faq-icon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 14px;
+  height: 2px;
+  margin: auto;
+  background: var(--accent);
+}
+
+.faq-icon::after {
+  rotate: 90deg;
+}
+
+.faq-panel-inner {
+  padding: 0 20px;
+  color: var(--gray);
+  font-size: 14px;
+}
+
+.faq-panel-inner p {
+  padding-bottom: 18px;
+}
+
+/* États : JavaScript ajoute .is-open sur .faq-item */
+.faq-item:not(.is-open) .faq-panel {
+  display: none;
+}
+.faq-item.is-open .faq-icon::after {
+  rotate: 0deg;
+}
+
+/* Vos animations
+   Remplacez d’abord le display: none ci-dessus, qui empêche toute transition.
+   Animez ensuite le panneau (.faq-panel), son texte (.faq-panel-inner) et le « + » (.faq-icon::after). */

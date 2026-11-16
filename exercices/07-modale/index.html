@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>07 · Modale animée</title>
+    <link rel="stylesheet" href="/assets/course.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="bar-pill" href="/">Animations web</a>
+      <span>/ Motion UX / <strong>Exercice 07</strong></span>
+      <span class="bar-end">
+        <span class="bar-page">07 / 11</span>
+      </span>
+    </header>
+
+    <main class="stage">
+      <div class="project-head">
+        <div>
+          <h1 class="project-title">Projet Forme</h1>
+          <p class="project-meta">3 fichiers</p>
+        </div>
+        <button class="share-button" type="button">Partager</button>
+      </div>
+
+      <ul class="files">
+        <li>
+          <img src="/assets/vase.webp" alt="" width="1000" height="1250" />
+          <p>dune.webp</p>
+        </li>
+        <li>
+          <img src="/assets/bol.webp" alt="" width="1000" height="1250" />
+          <p>orbite.webp</p>
+        </li>
+        <li>
+          <img src="/assets/galets.webp" alt="" width="1000" height="1250" />
+          <p>cairn.webp</p>
+        </li>
+      </ul>
+    </main>
+
+    <dialog class="modal" aria-labelledby="modal-title">
+      <form class="modal-content" method="dialog">
+        <h2 class="modal-title" id="modal-title">Partager le projet</h2>
+        <p class="modal-text">
+          La personne invitée pourra consulter et commenter les fichiers.
+        </p>
+
+        <label class="field">
+          <span class="field-label">Adresse e-mail</span>
+          <input
+            type="email"
+            name="email"
+            placeholder="prenom@studio.fr"
+            autocomplete="off"
+            required />
+        </label>
+
+        <div class="modal-actions">
+          <button class="button" type="button" data-close>Annuler</button>
+          <button class="button button-primary" type="submit">Inviter</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>04 · Loader animé</title>
+    <link rel="stylesheet" href="/assets/course.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <a class="bar-pill" href="/">Animations web</a>
+      <span>/ Fondamentaux / <strong>Exercice 04</strong></span>
+      <span class="bar-end">
+        <span class="bar-page">04 / 11</span>
+      </span>
+    </header>
+
+    <main class="stage">
+      <ul class="loaders" aria-hidden="true">
+        <li class="tile">
+          <div class="loader loader-dots">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <p class="tile-name">Points</p>
+        </li>
+        <li class="tile">
+          <div class="loader loader-bars">
+            <span class="bar-shape"></span>
+            <span class="bar-shape"></span>
+            <span class="bar-shape"></span>
+            <span class="bar-shape"></span>
+          </div>
+          <p class="tile-name">Barres</p>
+        </li>
+        <li class="tile">
+          <svg class="loader loader-ring" viewBox="0 0 48 48">
+            <circle class="ring-track" cx="24" cy="24" r="20" />
+            <circle class="ring-arc" cx="24" cy="24" r="20" pathLength="100" />
+          </svg>
+          <p class="tile-name">Cercle</p>
+        </li>
+        <li class="tile">
+          <div class="loader loader-waves">
+            <span class="wave"></span>
+            <span class="wave"></span>
+            <span class="wave"></span>
+          </div>
+          <p class="tile-name">Ondes</p>
+        </li>
+      </ul>
+
+      <!-- Annonce le chargement aux lecteurs d’écran, indépendamment de l’animation -->
+      <p class="status" role="status">Chargement en cours</p>
+    </main>
+  </body>
+</html>

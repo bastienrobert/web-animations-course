@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>06 · Menu de navigation</title>
+    <link rel="stylesheet" href="/assets/course.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="bar-pill" href="/">Animations web</a>
+      <span>/ Motion UX / <strong>Exercice 06</strong></span>
+      <span class="bar-end">
+        <span class="bar-page">06 / 11</span>
+      </span>
+    </header>
+
+    <header class="site-header">
+      <a class="logo" href="#">Ressort</a>
+      <button
+        class="menu-button"
+        type="button"
+        aria-expanded="false"
+        aria-controls="menu">
+        Menu
+        <span class="menu-icon" aria-hidden="true">
+          <span class="menu-icon-line"></span>
+          <span class="menu-icon-line"></span>
+        </span>
+      </button>
+    </header>
+
+    <nav class="menu" id="menu" aria-label="Menu principal">
+      <ul class="menu-links">
+        <li class="menu-item">
+          <a class="menu-link" href="#"
+            ><span class="menu-link-index">01</span>Projets</a
+          >
+        </li>
+        <li class="menu-item">
+          <a class="menu-link" href="#"
+            ><span class="menu-link-index">02</span>Studio</a
+          >
+        </li>
+        <li class="menu-item">
+          <a class="menu-link" href="#"
+            ><span class="menu-link-index">03</span>Journal</a
+          >
+        </li>
+        <li class="menu-item">
+          <a class="menu-link" href="#"
+            ><span class="menu-link-index">04</span>Contact</a
+          >
+        </li>
+      </ul>
+      <ul class="menu-social">
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+      </ul>
+    </nav>
+
+    <main class="page">
+      <h1 class="page-title">Studio de motion design</h1>
+      <p class="page-text">
+        Nous concevons les transitions et les micro-interactions de produits
+        numériques.
+      </p>
+    </main>
+  </body>
+</html>

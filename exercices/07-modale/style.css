@@ -1,0 +1,141 @@
+/* Couleurs, typographie et courbes de la présentation */
+:root {
+  --black: #000;
+  --band: #090909;
+  --border: #292929;
+  --dim: #333;
+  --gray: #989898;
+  --white: #fefffe;
+  --accent: #fd9546;
+  --radius: 16px;
+  --font: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* Page */
+.stage {
+  flex: 1;
+  width: min(100%, 880px);
+  margin: 0 auto;
+  padding: clamp(48px, 10vw, 112px) 16px 96px;
+}
+
+.project-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.project-title {
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 600;
+}
+
+.project-meta {
+  color: var(--gray);
+}
+
+.share-button,
+.button {
+  height: 44px;
+  padding: 0 20px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.share-button,
+.button-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--black);
+}
+
+.files {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--gray);
+  font-size: 13px;
+}
+
+.files img {
+  width: 100%;
+  aspect-ratio: 1;
+  margin-bottom: 8px;
+  object-fit: cover;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Modale : on ne touche pas au display du <dialog> pour garder son comportement natif */
+.modal {
+  width: min(100% - 32px, 440px);
+  padding: 0;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--black);
+  color: var(--white);
+}
+
+.modal::backdrop {
+  background: rgb(0 0 0 / 0.7);
+}
+
+.modal-content {
+  display: grid;
+  gap: 20px;
+  padding: 28px;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.modal-text {
+  margin-top: -12px;
+  color: var(--gray);
+  font-size: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field-label {
+  color: var(--gray);
+  font-size: 13px;
+}
+
+.field input {
+  height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: none;
+}
+
+.field input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: end;
+  gap: 12px;
+}
+
+/* Vos animations
+   Animez l’entrée et la sortie de la boîte (.modal) et du fond (.modal::backdrop). dialog[open] correspond à la modale ouverte. */

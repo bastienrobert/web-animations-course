@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>Animations web · Exercices</title>
+    <link rel="stylesheet" href="/assets/course.css" />
+    <style>
+      :root {
+        --border: #292929;
+        --dim: #333;
+        --gray: #989898;
+        --white: #fefffe;
+        --accent: #fd9546;
+      }
+
+      .page {
+        width: 100%;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: clamp(48px, 10vw, 120px) clamp(16px, 4vw, 40px) 80px;
+      }
+
+      .title {
+        margin-bottom: 8px;
+        font-size: clamp(26px, 3vw, 34px);
+        font-weight: 600;
+        line-height: 1.2;
+      }
+
+      .subtitle {
+        margin-bottom: clamp(48px, 8vw, 88px);
+        color: var(--gray);
+      }
+
+      .chapters {
+        display: grid;
+      }
+
+      @media (min-width: 960px) {
+        .chapters {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .chapter {
+          padding: 0 32px;
+        }
+        .chapter + .chapter {
+          border-left: 1px solid var(--border);
+        }
+        .chapter:first-child {
+          padding-left: 0;
+        }
+        .chapter:last-child {
+          padding-right: 0;
+        }
+      }
+
+      @media (max-width: 959px) {
+        .chapter + .chapter {
+          margin-top: 32px;
+          padding-top: 32px;
+          border-top: 1px solid var(--border);
+        }
+      }
+
+      .chapter-title {
+        margin-bottom: 16px;
+        font-size: 17px;
+        font-weight: 600;
+      }
+
+      .list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .row {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        padding: 8px 0;
+        color: var(--white);
+        text-decoration: none;
+      }
+
+      .row-num {
+        color: var(--gray);
+      }
+
+      .row-dots {
+        flex: 1;
+        min-width: 16px;
+        border-bottom: 2px dotted var(--dim);
+      }
+
+      .row-level {
+        color: var(--gray);
+        font-size: 13px;
+      }
+
+      .row:hover .row-name,
+      .row:focus-visible .row-name {
+        color: var(--accent);
+      }
+
+      .note {
+        margin-top: clamp(48px, 8vw, 88px);
+        color: var(--gray);
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="bar">
+      <span class="bar-pill">Animations web</span>
+      <span>/ <strong>Exercices</strong></span>
+    </header>
+
+    <main class="page">
+      <h1 class="title">Exercices</h1>
+      <p class="subtitle">Animer des interfaces avec CSS &amp; JavaScript</p>
+
+      <div class="chapters">
+        <section class="chapter" aria-labelledby="chapter-1">
+          <h2 class="chapter-title" id="chapter-1">1. Fondamentaux</h2>
+          <ol class="list">
+            <li>
+              <a class="row" href="/exercices/01-bouton/"
+                ><span class="row-num">01</span
+                ><span class="row-name">Bouton interactif</span
+                ><span class="row-dots"></span
+                ><span class="row-level">facile</span></a
+              >
+            </li>
+            <li>
+              <a class="row" href="/exercices/02-carte/"
+                ><span class="row-num">02</span
+                ><span class="row-name">Carte interactive</span
+                ><span class="row-dots"></span
+                ><span class="row-level">facile</span></a
+              >
+            </li>
+            <li>
+              <a class="row" href="/exercices/03-texte/"
+                ><span class="row-num">03</span
+                ><span class="row-name">Apparition de texte</span
+                ><span class="row-dots"></span
+                ><span class="row-level">moyen</span></a
+              >
+            </li>
+            <li>
+              <a class="row" href="/exercices/04-loader/"
+                ><span class="row-num">04</span
+                ><span class="row-name">Loader animé</span
+                ><span class="row-dots"></span
+                ><span class="row-level">moyen</span></a
+              >
+            </li>
+          </ol>
+        </section>
+
+        <section class="chapter" aria-labelledby="chapter-2">
+          <h2 class="chapter-title" id="chapter-2">2. Motion UX</h2>
+          <ol class="list">
+            <li>
+              <a class="row" href="/exercices/05-accordeon/"
+                ><span class="row-num">05</span
+                ><span class="row-name">Accordéon animé</span
+                ><span class="row-dots"></span
+                ><span class="row-level">moyen</span></a
+              >
+            </li>
+            <li>
+              <a class="row" href="/exercices/06-menu/"
+                ><span class="row-num">06</span
+                ><span class="row-name">Menu de navigation</span
+                ><span class="row-dots"></span
+                ><span class="row-level">moyen</span></a
+              >
+            </li>
+            <li>
+              <a class="row" href="/exercices/07-modale/"
+                ><span class="row-num">07</span
+                ><span class="row-name">Modale animée</span
+                ><span class="row-dots"></span
+                ><span class="row-level">avancé</span></a
+              >
+            </li>
+            <li>
+              <a class="row" href="/exercices/08-revue/"
+                ><span class="row-num">08</span
+                ><span class="row-name">Revue et correction</span
+                ><span class="row-dots"></span
+                ><span class="row-level">moyen</span></a
+              >
+            </li>
+          </ol>
+        </section>
+
+        <section class="chapter" aria-labelledby="chapter-3">
+          <h2 class="chapter-title" id="chapter-3">3. JavaScript &amp; 3D</h2>
+          <ol class="list">
+            <li>
+              <a class="row" href="/exercices/09-waapi/"
+                ><span class="row-num">09</span
+                ><span class="row-name">Web Animations API</span
+                ><span class="row-dots"></span
+                ><span class="row-level">moyen</span></a
+              >
+            </li>
+            <li>
+              <a class="row" href="/exercices/10-animejs/"
+                ><span class="row-num">10</span
+                ><span class="row-name">Composition Anime.js</span
+                ><span class="row-dots"></span
+                ><span class="row-level">avancé</span></a
+              >
+            </li>
+            <li>
+              <a class="row" href="/exercices/11-carte-3d/"
+                ><span class="row-num">11</span
+                ><span class="row-name">Carte en CSS 3D</span
+                ><span class="row-dots"></span
+                ><span class="row-level">avancé</span></a
+              >
+            </li>
+          </ol>
+        </section>
+      </div>
+
+      <p class="note">
+        Chaque exercice contient un index.html et un style.css, plus un
+        script.js quand il en a besoin. Sa consigne est dans le README.md de son
+        dossier.
+      </p>
+    </main>
+  </body>
+</html>
