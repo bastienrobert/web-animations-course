@@ -78,3 +78,59 @@
 /* Vos animations
    Au survol (.card:hover) et au focus (.card:focus-visible), animez l’image (.card-image), le texte (.card-body) et la flèche (.card-arrow).
    Pour que l’image grossisse sans déborder, ajoutez overflow: hidden à son cadre (.card-media). */
+
+.card {
+  transition: border-color 200ms ease;
+}
+
+/* Le cadre coupe l’image quand elle grossit */
+.card-media {
+  overflow: hidden;
+}
+
+.card-image {
+  transform-origin: 50% 60%;
+  transition: scale 600ms var(--ease-out);
+}
+
+/* Le lien réagit juste après l’image, avec un léger délai */
+.card-action {
+  transition: color 200ms ease 60ms;
+}
+
+.card-arrow {
+  transition: translate 300ms var(--ease-out) 60ms;
+}
+
+.card:hover,
+.card:focus-visible {
+  border-color: var(--gray);
+}
+
+.card:hover .card-image,
+.card:focus-visible .card-image {
+  scale: 1.06;
+}
+
+.card:hover .card-action,
+.card:focus-visible .card-action {
+  color: var(--accent);
+}
+
+.card:hover .card-arrow,
+.card:focus-visible .card-arrow {
+  translate: 4px 0;
+}
+
+/* Bonus : sans mouvement, seules les couleurs changent */
+@media (prefers-reduced-motion: reduce) {
+  .card:hover .card-image,
+  .card:focus-visible .card-image {
+    scale: none;
+  }
+
+  .card:hover .card-arrow,
+  .card:focus-visible .card-arrow {
+    translate: none;
+  }
+}

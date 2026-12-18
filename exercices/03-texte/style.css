@@ -71,3 +71,64 @@
 /* Vos animations
    Faites glisser chaque .line-inner dans sa .line, une ligne après l’autre : overflow: hidden sur .line en fait un masque.
    Faites ensuite apparaître .hero-text, .hero-button et .hero-image. Rechargez l’aperçu pour rejouer. */
+
+@keyframes line-in {
+  from {
+    translate: 0 110%;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Le cadre de chaque ligne sert de masque */
+.line {
+  overflow: hidden;
+}
+
+/* fill-mode both : chaque ligne reste cachée pendant son délai, puis garde son état final */
+.line-inner {
+  animation: line-in 900ms var(--ease-out) both;
+}
+
+.line:nth-child(2) .line-inner {
+  animation-delay: 80ms;
+}
+
+.line:nth-child(3) .line-inner {
+  animation-delay: 160ms;
+}
+
+/* L’image arrive avec le titre, le texte et le bouton juste après */
+.hero-image {
+  animation: fade-up 1000ms var(--ease-out) 250ms both;
+}
+
+.hero-text {
+  animation: fade-up 700ms var(--ease-out) 400ms both;
+}
+
+.hero-button {
+  animation: fade-up 700ms var(--ease-out) 500ms both;
+}
+
+/* Sans mouvement : un simple fondu, plus court */
+@media (prefers-reduced-motion: reduce) {
+  .line-inner,
+  .hero-image,
+  .hero-text,
+  .hero-button {
+    animation-name: fade;
+    animation-duration: 400ms;
+  }
+}

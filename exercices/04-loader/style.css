@@ -144,3 +144,113 @@
 
 /* Vos animations
    Animez en boucle les points (.dot), les barres (.bar-shape), l’arc du cercle (.ring-arc) ou les ondes (.wave) : une seule tuile suffit. */
+
+/* Points : chaque point s’allume à son tour. Les délais négatifs démarrent en cours de cycle, sans attente au chargement. */
+@keyframes dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    scale: 0.8;
+  }
+  40% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.dot {
+  animation: dot 1200ms ease-in-out infinite;
+}
+
+.dot:nth-child(1) {
+  animation-delay: -320ms;
+}
+
+.dot:nth-child(2) {
+  animation-delay: -160ms;
+}
+
+/* Barres : elles grandissent et rétrécissent en vague */
+@keyframes bar {
+  0%,
+  100% {
+    scale: 1 0.35;
+  }
+  50% {
+    scale: 1 1;
+  }
+}
+
+.bar-shape {
+  animation: bar 1000ms ease-in-out infinite;
+}
+
+.bar-shape:nth-child(1) {
+  animation-delay: -600ms;
+}
+
+.bar-shape:nth-child(2) {
+  animation-delay: -450ms;
+}
+
+.bar-shape:nth-child(3) {
+  animation-delay: -300ms;
+}
+
+.bar-shape:nth-child(4) {
+  animation-delay: -150ms;
+}
+
+/* Cercle : une rotation constante, donc linear */
+@keyframes spin {
+  to {
+    rotate: 270deg;
+  }
+}
+
+.loader-ring {
+  animation: spin 900ms linear infinite;
+}
+
+/* Ondes : les deux cercles s’élargissent et s’effacent, décalés d’une demi-période. Le cercle intérieur part d’une autre échelle pour atteindre le même bord. */
+@keyframes wave-outer {
+  from {
+    opacity: 1;
+    scale: 0.3;
+    border-color: var(--gray);
+  }
+  to {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@keyframes wave-inner {
+  from {
+    opacity: 1;
+    scale: 0.5;
+  }
+  to {
+    opacity: 0;
+    scale: 1.6;
+  }
+}
+
+.wave:nth-child(1) {
+  animation: wave-outer 2000ms var(--ease-out) infinite;
+}
+
+.wave:nth-child(2) {
+  animation: wave-inner 2000ms var(--ease-out) -1000ms infinite;
+}
+
+/* Bonus : un rythme plus lent et plus calme */
+@media (prefers-reduced-motion: reduce) {
+  .dot,
+  .bar-shape,
+  .loader-ring,
+  .wave {
+    animation-duration: 3000ms;
+  }
+}

@@ -72,3 +72,61 @@
 /* Vos animations
    Faites réagir les trois boutons au survol (:hover), au focus clavier (:focus-visible) et au clic (:active).
    La flèche du bouton principal (.button-icon) peut bouger indépendamment du bouton. */
+
+.button,
+.icon-button {
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    scale 160ms var(--ease-out);
+}
+
+.button-icon {
+  transition: translate 200ms var(--ease-out);
+}
+
+/* Survol : seulement sur les appareils qui en ont un, pour que rien ne reste « collé » au toucher (bonus) */
+@media (hover: hover) and (pointer: fine) {
+  .button-primary:hover {
+    background: #fdaa6b;
+  }
+
+  .button-primary:hover .button-icon {
+    translate: 4px 0;
+  }
+
+  .button-secondary:hover,
+  .icon-button:hover {
+    border-color: var(--gray);
+  }
+
+  .icon-button:hover {
+    color: var(--accent);
+  }
+}
+
+/* Focus clavier : le même retour que le survol, en plus de l’anneau de focus */
+.button-primary:focus-visible {
+  background: #fdaa6b;
+}
+
+.button-primary:focus-visible .button-icon {
+  translate: 4px 0;
+}
+
+.button-secondary:focus-visible,
+.icon-button:focus-visible {
+  border-color: var(--gray);
+}
+
+.icon-button:focus-visible {
+  color: var(--accent);
+}
+
+/* Clic : un léger enfoncement, plus rapide que le reste */
+.button:active,
+.icon-button:active {
+  scale: 0.97;
+  transition-duration: 80ms;
+}
